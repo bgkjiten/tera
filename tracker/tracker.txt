@@ -1,0 +1,104 @@
+Terraform — move from "I know Terraform" to "I can design Terraform"
+This is another major career differentiator.
+Learn to build:
+
+```text
+modules/
+   network/
+   storage/
+   keyvault/
+   aks/
+   appgateway/
+
+environments/
+   dev/
+   qa/
+   prod/
+```
+
+Understand:
+
+* providers
+* resources
+* variables
+* locals
+* outputs
+* data sources
+* modules
+* remote state
+* state locking
+* workspaces
+* `terraform plan`
+* `terraform apply`
+* `terraform destroy`
+* import
+* lifecycle
+* dependency management
+* sensitive variables
+* secrets
+* state security
+* drift
+* module versioning
+
+Then implement:
+
+```text
+Pull Request
+     ↓
+terraform fmt
+     ↓
+terraform validate
+     ↓
+terraform plan
+     ↓
+Security scan
+     ↓
+Approval
+     ↓
+terraform apply
+```
+
+That is much closer to what employers mean when they ask for **Terraform experience**.
+
+============================================================================================
+over all plan 
+Terraform + Azure
+
+Build everything yourself.
+
+Learn:
+
+* Terraform
+* modules
+* state
+* variables
+* environments
+* Azure networking
+* Key Vault
+* Storage
+* App Service
+* Application Gateway
+* Private Endpoint
+* RBAC
+
+### Project
+
+Build:
+
+```text
+VNet
+ ├── Web Subnet
+ ├── App Subnet
+ └── Private Endpoint Subnet
+
+Key Vault
+Storage
+Application Gateway
+App Service
+Private Endpoint
+RBAC
+```
+
+Everything should be Terraform.
+
+
