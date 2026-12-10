@@ -1,1 +1,64 @@
+30-Day Terraform + Azure Architect-Level Interview Preparation Plan
+TARGET: Senior Azure DevOps Engineer · 15 Years' Experience
 
+Objective: Move from Terraform implementation knowledge to infrastructure architecture, reusable module design, enterprise automation, security and operational troubleshooting.
+
+Daily commitment: 2–3 hours (60 minutes theory + 90 minutes hands-on + 30 minutes interview practice).
+
+Final deliverable: A reusable, multi-environment Azure infrastructure project deployed through a secure Terraform CI/CD pipeline.
+====================================================================================================================
+Week 1 — Terraform Core, HCL and Advanced State Management
+Milestone 1 · Days 1–7
+Outcome: Design Terraform configurations confidently, understand resource iteration, dependencies and state management.
+Day	Core topic	Key concepts & hands-on action
+1	Terraform architecture & HCL	Understand Terraform workflow, providers, resources, data sources, variables, locals, outputs. Study terraform init, fmt, validate, plan, apply, destroy. Install Terraform and Azure CLI; create first Azure resource group.
+2	Advanced variables & expressions	Study primitive and complex types: list, set, map, object, tuple; optional attributes, defaults, validation, nullable values, conditional expressions, interpolation, splat expressions. Build reusable input variables.
+3	Loops & Terraform functions	Master count, for_each, dynamic blocks, for expressions, nested loops and filtering. Practise lookup, try, can, coalesce, merge, flatten, concat, toset, tomap, zipmap, contains, cidrsubnet. Create multiple subnets and storage accounts dynamically.
+4	Dependencies & lifecycle	Study implicit dependencies, depends_on, resource graphs, terraform graph, terraform console, lifecycle: create_before_destroy, prevent_destroy, ignore_changes, replace_triggered_by. Practise preconditions, postconditions, check blocks and terraform_data.
+5	Advanced state operations	Learn moved blocks, import blocks, CLI import, state mv, state rm, state list, state show, state replace-provider, -replace, refresh-only, targeted operations and legacy taint. Practise refactoring without resource recreation.
+6	Azure remote backend	Create Azure Storage for Terraform state. Configure azurerm backend, blob state files, Entra ID authentication, locking, versioning, recovery, state migration, state backup and access control.
+7	Workspaces & state architecture	Compare workspaces versus separate environment state files. Design Dev/QA/Prod state isolation, backend configuration, concurrency handling, sensitive state, drift and state recovery. Weekly exercise: Explain how you recover a corrupted state and handle concurrent applies.
+
+Week 1 checkpoint: Build a reusable resource group, VNet and storage configuration using maps, objects, loops and remote state.
+===========================================================================================================================================
+Week 2 — Reusable Modules and Azure Infrastructure Architecture
+Milestone 2 · Days 8–14
+Outcome: Design modular Azure infrastructure and understand networking, platform services and provider architecture.
+Day	Core topic	Key concepts & hands-on action
+8	Module architecture	Understand root/child modules, single-responsibility modules, inputs, outputs, module composition, nested modules, dependency contracts. Create resource-group, networking and storage modules.
+9	Module versioning & providers	Study Git-based modules, registry modules, semantic versioning, Git tags, provider constraints, .terraform.lock.hcl, provider upgrades. Learn AzureRM, AzureAD and AzAPI. Practise provider aliases and multiple subscriptions.
+10	Azure networking fundamentals	Build VNet, CIDR address planning, subnets, NSGs, dynamic security rules, subnet delegation, service endpoints, route tables, UDR, NAT Gateway and public IP resources.
+11	Enterprise network architecture	Study hub-and-spoke, VNet peering, VPN Gateway, ExpressRoute, Azure Firewall, forced tunnelling, routing, DDoS protection, network segmentation. Design a reusable hub-and-spoke architecture.
+12	Private connectivity	Build Private Endpoints for Key Vault and Storage. Configure Private DNS zones, VNet links, DNS zone groups and name resolution. Understand Private Link versus service endpoints.
+13	Azure platform services	Build App Service Plan, App Service, deployment slots, VNet integration, Application Gateway, WAF, listeners, backend pools, probes, routing rules and certificates.
+14	Azure shared services	Implement Key Vault, Storage redundancy, encryption, soft delete, purge protection, managed identities, Log Analytics, Azure Monitor, diagnostic settings and alerts. Understand Azure SQL, ACR, AKS infrastructure, VMs, VMSS and Recovery Services concepts.
+
+Week 2 checkpoint: Complete the core Azure project architecture with reusable networking, security and service modules.
+================================================================================================================================================================
+Week 3 — Enterprise Security, Governance and Terraform CI/CD
+Milestone 3 · Days 15–21
+Outcome: Build a secure, governed infrastructure delivery pipeline suitable for enterprise environments.
+Day	Core topic	Key concepts & hands-on action
+15	Azure identity & RBAC	Study system/user-assigned managed identities, service principals, Entra ID, built-in/custom roles, role assignments, scopes, cross-subscription permissions and least privilege.
+16	Terraform authentication & secrets	Implement GitHub Actions/Azure DevOps OIDC federation. Avoid client secrets. Secure Key Vault, backend access, sensitive variables, outputs and state. Understand that sensitive does not encrypt state.
+17	Azure governance & landing zones	Study management groups, subscription hierarchy, Azure Policy, initiatives, assignments, exemptions, remediation, naming, tagging, resource locks, budgets and landing zone architecture.
+18	IaC security & compliance	Integrate Checkov, Trivy, TFLint, Terrascan, OPA/Conftest and secret scanning. Build checks for public access, mandatory tags, approved regions, encryption and private networking.
+19	Terraform testing	Master terraform test, assertions, provider mocking, module testing, linting and policy testing. Understand the difference between mocked tests and real Azure integration tests.
+20	PR pipeline design	Build CI: checkout → init → fmt → validate → TFLint → tests → security scan → plan. Publish plan summary. Add PR branch protection, code owners and pipeline permissions.
+21	Apply pipeline & approvals	Build trusted-branch apply pipeline. Use saved plans, plan artifact integrity, protected environments, manual approval, concurrency controls, OIDC and post-deployment validation. Practise plan staleness and failed apply recovery.
+
+Week 3 checkpoint: Demonstrate a complete Terraform PR-to-apply pipeline with OIDC, security scanning and production approval.
+=========================================================================================================================================================
+Week 4 — Operations, Troubleshooting and Architect-Level Project
+Milestone 4 · Days 22–30
+Outcome: Demonstrate real-world Terraform ownership, architecture decisions and interview readiness.
+Day	Core topic	Key concepts & hands-on action
+22	Drift detection & troubleshooting	Run scheduled plans. Practise portal changes, deleted resources, state mismatch, drift remediation, partial apply failures, import and state recovery.
+23	Infrastructure migration	Practise brownfield adoption, importing existing resources, moved blocks, state mv, module refactoring, provider upgrades and safe resource replacement.
+24	HA, DR & multi-region design	Design availability-zone-aware infrastructure, regional recovery, multi-region networking, replication, backup, disaster recovery and infrastructure redeployment.
+25	Multi-subscription platform	Design management, connectivity and workload subscriptions. Implement provider aliases, shared networking, separate state files, centralized RBAC and shared platform modules.
+26	Complete Azure project — Part 1	Build Dev/QA/Prod root configurations. Implement resource groups, VNet, web/app/private endpoint subnets, NSGs, UDR and private DNS.
+27	Complete Azure project — Part 2	Add Key Vault, Storage, managed identities, RBAC, Private Endpoints, App Service, Application Gateway, Log Analytics and Azure Monitor.
+28	Complete Azure project — Part 3	Add remote state, module version pinning, environment separation, OIDC, security scans, policy checks, PR plan, approval and apply workflows.
+29	Enterprise architecture review	Test drift, state recovery, module upgrade, resource replacement, policy failure, partial apply and concurrent pipelines. Document architecture, decisions, dependency diagrams and security controls.
+30	Mock interviews & final revision	Explain 20 senior-level Terraform scenarios. Walk through architecture from requirement to deployment. Demonstrate loops, modules, state, networking, OIDC, CI/CD and troubleshooting. Present your completed project as a production design.
