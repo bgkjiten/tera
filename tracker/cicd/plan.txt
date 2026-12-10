@@ -7,7 +7,7 @@ Daily commitment: 2–3 hours.
 Learning approach: 30% architecture and concepts · 50% hands-on implementation · 20% interview preparation.
 
 By Day 30, you should have two working GitHub repositories: one for application CI/CD and one for Terraform infrastructure CI/CD.
-
+=============================================================================================================================================
 Week 1 — GitHub Actions Architecture and CI Fundamentals
 Milestone 1 · Days 1–7
 Goal: Understand GitHub Actions architecture and build a modular CI pipeline.
@@ -21,7 +21,7 @@ Day	Core topic	Key concepts and hands-on action
 7	Pipeline optimization	NuGet caching, artifact reuse, matrix parallelism, concurrency groups, cancellation, timeouts, conditional execution, self-hosted versus GitHub-hosted runners. Weekly exercise: Build a reusable CI pipeline for two microservices.
 
 Week 1 deliverable: PR-triggered CI with parallel builds, tests, reports, code quality and security checks.
-
+=================================================================================================================================
 Week 2 — Docker, ACR and Container Supply Chain
 Milestone 2 · Days 8–14
 Goal: Build a secure, optimized container publishing pipeline.
@@ -35,7 +35,7 @@ Day	Core topic	Key concepts and hands-on action
 14	Reusable image publishing	Create a reusable workflow_call image-build workflow. Add matrix publishing for multiple services, caching, scan-before-push and artifact metadata. Weekly exercise: Publish two scanned images to ACR.
 
 Week 2 deliverable: A secure image build and publishing pipeline with caching, SBOM and immutable digest tracking.
-
+===========================================================================================================================================
 Week 3 — AKS Deployment, Security and Release Management
 Milestone 3 · Days 15–21
 Goal: Design enterprise-grade multi-environment application delivery.
@@ -49,7 +49,7 @@ Day	Core topic	Key concepts and hands-on action
 21	Advanced deployment strategies	Rolling deployment, blue/green, canary, traffic splitting, Argo Rollouts, service mesh, HPA, PDB, topology spread and progressive delivery. Weekly exercise: Complete Dev/QA/Prod promotion with approval and rollback.
 
 Week 3 deliverable: A working application CD pipeline with OIDC, environment approvals, smoke tests and rollback.
-
+================================================================================================================================================
 Week 4 — Terraform CI/CD, Enterprise Governance and Final Project
 Milestone 4 · Days 22–30
 Goal: Build the infrastructure delivery pipeline and prepare to defend architecture decisions in interviews.
