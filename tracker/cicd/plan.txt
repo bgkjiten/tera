@@ -1,0 +1,67 @@
+30-Day GitHub Actions CI/CD Interview Preparation Plan
+Target: Senior / Lead Azure DevOps Engineer · 15 Years' Experience
+
+Objective: Progress from managing and troubleshooting pipelines to architecting enterprise-grade CI/CD systems for .NET microservices, Docker, ACR, AKS, Azure security and Terraform.
+
+Daily commitment: 2–3 hours.
+Learning approach: 30% architecture and concepts · 50% hands-on implementation · 20% interview preparation.
+
+By Day 30, you should have two working GitHub repositories: one for application CI/CD and one for Terraform infrastructure CI/CD.
+
+Week 1 — GitHub Actions Architecture and CI Fundamentals
+Milestone 1 · Days 1–7
+Goal: Understand GitHub Actions architecture and build a modular CI pipeline.
+Day	Core topic	Key concepts and hands-on action
+1	GitHub Actions fundamentals	Workflows, jobs, steps, runners, events, triggers, contexts, expressions, environment variables, secrets, artifacts. Create your first .NET workflow.
+2	Workflow architecture	workflow_dispatch, workflow_call, workflow_run, workflow_dispatch inputs, reusable workflows, composite actions, local actions. Build a reusable .NET build workflow.
+3	Advanced YAML and execution	needs, if, env, outputs, secrets, vars, strategy, matrix, fail-fast, continue-on-error, include, exclude. Create parallel microservice builds.
+4	Pull request CI pipeline	PR triggers, branch protection, required checks, path filters, code review, CODEOWNERS, commit validation. Build PR validation for Orders and Catalog services.
+5	.NET build and testing	NuGet restore, dependency caching, build, unit tests, integration tests, test reports, TRX, code coverage, ReportGenerator. Upload test and coverage artifacts.
+6	Quality and security gates	SonarQube, CodeQL, Dependabot, secret scanning, dependency vulnerability scanning, quality gates. Integrate security checks into PR validation.
+7	Pipeline optimization	NuGet caching, artifact reuse, matrix parallelism, concurrency groups, cancellation, timeouts, conditional execution, self-hosted versus GitHub-hosted runners. Weekly exercise: Build a reusable CI pipeline for two microservices.
+
+Week 1 deliverable: PR-triggered CI with parallel builds, tests, reports, code quality and security checks.
+
+Week 2 — Docker, ACR and Container Supply Chain
+Milestone 2 · Days 8–14
+Goal: Build a secure, optimized container publishing pipeline.
+Day	Core topic	Key concepts and hands-on action
+8	Docker architecture	Dockerfile, layers, images, containers, networking, volumes, registries, tags, image digests. Containerize a .NET microservice.
+9	Multi-stage Docker builds	SDK/runtime stages, build versus publish, non-root users, port configuration, .dockerignore, image size optimization, pinned base images. Create production-ready Dockerfiles.
+10	Docker Buildx and caching	BuildKit, Buildx, multi-platform builds, cache-from, cache-to, type=gha, build arguments, BuildKit secret mounts. Optimize repeat builds.
+11	Azure Container Registry	ACR creation, authentication, repositories, image push/pull, retention, permissions, ACR tasks, private registry access, managed identity and image pull permissions.
+12	Container security	Trivy image scanning, vulnerability severity, SBOM, image signing, provenance, GitHub artifact attestations, base-image patching. Block vulnerable images from promotion.
+13	Immutable artifact management	SHA commit tags, SHA256 digests, semantic versioning, image traceability, build-once-deploy-many, image retention and promotion. Implement digest output from ACR publishing.
+14	Reusable image publishing	Create a reusable workflow_call image-build workflow. Add matrix publishing for multiple services, caching, scan-before-push and artifact metadata. Weekly exercise: Publish two scanned images to ACR.
+
+Week 2 deliverable: A secure image build and publishing pipeline with caching, SBOM and immutable digest tracking.
+
+Week 3 — AKS Deployment, Security and Release Management
+Milestone 3 · Days 15–21
+Goal: Design enterprise-grade multi-environment application delivery.
+Day	Core topic	Key concepts and hands-on action
+15	Kubernetes deployment fundamentals	AKS architecture, namespaces, deployments, services, config maps, secrets, service accounts, resource requests/limits. Deploy your container manually to AKS.
+16	Helm and deployment automation	Helm charts, templates, values files, releases, upgrade, install, rollback, chart versioning, environment overrides. Create reusable charts for Orders and Catalog.
+17	GitHub OIDC and Azure security	Entra ID federated credentials, OIDC, Azure login, GitHub Environments, environment-scoped variables, least privilege, RBAC, separate identities for ACR and AKS. Eliminate Azure client secrets.
+18	AKS deployment workflow	kubectl, helm upgrade --install, AKS credentials, kubelogin, namespaces, rollout status, image digest injection, environment-specific configuration. Deploy to Dev.
+19	Multi-environment promotion	Dev → QA → Prod, reusable deployment workflows, workflow_dispatch, environment protection, reviewers, approval gates, deployment concurrency. Promote the same digest.
+20	Health checks and rollback	Startup/readiness/liveness probes, smoke tests, Helm --atomic, explicit helm rollback, previous revision tracking, deployment history, application/database rollback considerations.
+21	Advanced deployment strategies	Rolling deployment, blue/green, canary, traffic splitting, Argo Rollouts, service mesh, HPA, PDB, topology spread and progressive delivery. Weekly exercise: Complete Dev/QA/Prod promotion with approval and rollback.
+
+Week 3 deliverable: A working application CD pipeline with OIDC, environment approvals, smoke tests and rollback.
+
+Week 4 — Terraform CI/CD, Enterprise Governance and Final Project
+Milestone 4 · Days 22–30
+Goal: Build the infrastructure delivery pipeline and prepare to defend architecture decisions in interviews.
+Day	Core topic	Key concepts and hands-on action
+22	Terraform pipeline architecture	terraform fmt, validate, init, plan, apply, destroy; reusable workflows; PR versus main branch; workflow dependencies. Build Terraform CI.
+23	Terraform security and policy gates	TFLint, Checkov, Trivy, OPA/Conftest, Azure Policy, secret scanning, policy-as-code. Reject insecure infrastructure plans.
+24	Terraform remote state and approvals	Azure Storage backend, Entra ID authentication, OIDC, use_azuread_auth, state locking, state isolation, saved binary tfplan, artifact security, GitHub Environment approvals.
+25	Terraform apply and recovery	Apply exact saved plans, stale plans, concurrency, partial failures, import, drift detection, state backup, state recovery and safe infrastructure remediation.
+26	End-to-end application CI/CD	Connect PR → tests → image build → Trivy → ACR → digest → AKS Dev/QA/Prod. Validate artifacts, matrix jobs, workflow reuse and OIDC.
+27	End-to-end infrastructure CI/CD	Connect PR → fmt → validate → TFLint → Checkov/Trivy → OPA → plan artifact → approval → apply. Test Dev/QA/Prod state separation.
+28	Enterprise security and governance	CODEOWNERS, branch protection, least privilege, environment protection, Azure Policy, Key Vault CSI, workload identity, supply-chain attestations, audit logs and separation of duties.
+29	Failure scenarios and architecture review	Simulate failed tests, vulnerable image, ACR push failure, AKS rollout failure, smoke-test failure, stale Terraform plan, state lock conflict, partial apply and drift. Document recovery procedures.
+30	Mock architect interviews	Present both pipeline architectures. Explain trade-offs, identity boundaries, artifact integrity, reusable workflow design, approvals, rollback, Terraform state and operational resilience. Practise 10 scenario-based questions.
+
+Week 4 deliverable: Two end-to-end GitHub Actions repositories, documented architecture diagrams and a production-readiness checklist.
