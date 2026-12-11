@@ -1,0 +1,3 @@
+resource azurerm_kubernetes_cluster or resource local_file znet (azurerm and local_file are the provider and znet is file name created) what is provider we are using 
+how do you check in terrform that provider that is used are official one or community one?
+you noticed with community version of provider terrform is created resource now i will ask you use official approved provider to create same resource what is process for that ?
